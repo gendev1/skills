@@ -1,41 +1,36 @@
-# Elemental skills
+# Elemental
 
-Three skills based on how [poteto](https://x.com/poteto) works, kept apart from the rest of this repo so each can be tested by itself.
+One skill that makes three. [`elemental-init`](skills/elemental-init/SKILL.md) reads decisions you already made in a project and writes short skills that make the next ones for you. It keeps each skill only if a blind test shows agents decide better with it.
 
-| Skill | What it does | Writes to |
+| It makes | From these decisions | The skill holds |
 | --- | --- | --- |
-| [design-principles](skills/design-principles/SKILL.md) | Writes the rules your project decides by, decides with them, or proves which ones earn their place | `docs/principles.md` |
-| [project-goals](skills/project-goals/SKILL.md) | Turns success into checks a command can pass or fail, or judges a change against them | `docs/goals.md` |
-| [empirical-research](skills/empirical-research/SKILL.md) | Answers "should we do this?" by running something, then gives a real verdict | `docs/research/log.tsv` |
+| `design-principles` | Choices between two options that both worked, reverts, requests you turned down | Tradeoffs, defaults, hard invariants |
+| `project-goals` | What you put first, what you called done, complaints, checks you already have | Priority order, verification bars |
+| `empirical-research` | Ideas you tried and dropped, claims that turned out wrong, how you found out | Primary sources, falsifying prototypes |
 
-Each one works alone. If the other files exist, `empirical-research` reads them.
+The decisions come from the project's commits, reverts, closed issues, and review comments, from what you typed to correct an agent there, and from anything you add when you run it. A new project with no history gets up to three questions.
 
-## Install one at a time
+## Use it
 
-Copy a single skill into the project you want to test it in.
+Copy it into the project you want to set up.
 
 ```sh
-mkdir -p .claude/skills && cp -R /path/to/gendev-skills/elemental/skills/design-principles .claude/skills/
+mkdir -p .claude/skills && cp -R /path/to/gendev-skills/elemental/skills/elemental-init .claude/skills/
 ```
 
-They run only when you type their name, like the skills in pstack.
+Run it once to make all three, or name one to try it by itself. Later, tell it what an agent got wrong and it edits the skill that should have caught it.
 
 ```text
-/design-principles write ours down
-/design-principles prove never break a link. real calls i made: ...
-/project-goals set them up
-/project-goals judge this branch
-/empirical-research should find handle typos?
+/elemental-init
+/elemental-init design-principles
+/elemental-init it added a network call again. we don't do that
+/elemental-init audit
 ```
+
+The new skills land in `.agents/skills/`, uncommitted, with a link from `.claude/skills/` so Claude Code finds them. Agents read them while they work. You don't have to type their names.
 
 ## Where the ideas come from
 
-[poteto](https://x.com/poteto) described these three in a post in December 2026. No published copy turned up as of 2026-12-31, so these are built from [pstack](https://github.com/cursor/plugins/tree/main/pstack), which is public. They are not poteto's own files.
+The split into decide, ship, and evolve, the short judgment files, and the blind test behind every edit are from slides [poteto](https://x.com/poteto) posted in December 2026. The method is from [pstack](https://github.com/cursor/plugins/tree/main/pstack): `correct`, `no-prose`, `automate-me`, and the Eval playbook. These are not poteto's own files.
 
-| Skill | Built from |
-| --- | --- |
-| design-principles | The 24 principle skills, `correct`, `automate-me`, `no-prose` and the Eval playbook |
-| project-goals | The Hillclimb playbook, `figure-it-out`, `benchmark-checklist`, `create-verification-skill` and `in-your-own-words` |
-| empirical-research | The Prototype and Investigation playbooks, Attack the Premise, Explain the Number and `show-me-your-work` |
-
-pstack is MIT licensed, copyright Lauren Tan. The license is in [`LICENSE-pstack`](skills/design-principles/references/LICENSE-pstack).
+pstack is MIT licensed, copyright Lauren Tan. The license is in [`LICENSE-pstack`](skills/elemental-init/references/LICENSE-pstack).
